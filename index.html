@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b28">
+<title>A Little Surprise for Chinni</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+:root{
+  --bg:#102b28;
+  --cream:#fff4dc;
+  --gold:#e8c889;
+  --mint:#a7d6b5;
+  --pink:#f3b6a9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 15%,#315c48 0%,transparent 45%),
+    linear-gradient(145deg,#102b28,#071a1b 75%);
+}
+button{font:inherit}
+#world{
+  position:fixed;inset:0;overflow:hidden;
+  perspective:1200px;
+}
+.glasshouse{
+  position:absolute;inset:0;
+  opacity:.75;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 8%,#b9d8ba20 8.2%,transparent 8.6%,transparent 91%,#b9d8ba20 91.2%,transparent 91.6%),
+    linear-gradient(0deg,transparent 15%,#b9d8ba18 15.2%,transparent 15.5%,transparent 82%,#b9d8ba18 82.2%,transparent 82.5%);
+}
+.dome{
+  position:absolute;left:50%;top:-34vh;
+  transform:translateX(-50%);
+  width:min(110vw,1100px);height:85vh;
+  border:2px solid #c3e2c766;
+  border-bottom:0;border-radius:50% 50% 0 0;
+  box-shadow:inset 0 0 70px #c8eac51c,0 0 45px #b9e7c51a;
+}
+.dome:before,.dome:after{
+  content:"";position:absolute;top:0;bottom:0;width:1px;
+  background:#d5ebd340;left:50%;
+}
+.dome:after{transform:rotate(45deg);transform-origin:top}
+.arch{
+  position:absolute;left:50%;bottom:-12vh;
+  transform:translateX(-50%);
+  width:min(75vw,760px);height:90vh;
+  border:1px solid #b4d7b54d;border-bottom:0;
+  border-radius:50% 50% 0 0;
+}
+.floor{
+  position:absolute;bottom:-25vh;left:-20%;width:140%;height:50vh;
+  background:radial-gradient(ellipse,#64866b55,transparent 65%);
+  transform:rotateX(68deg);
+}
+.sunlight{
+  position:absolute;width:50vw;height:80vh;left:25%;top:-15%;
+  background:linear-gradient(180deg,#f8e6a41b,transparent);
+  filter:blur(30px);animation:sun 7s ease-in-out infinite alternate;
+}
+@keyframes sun{to{transform:translateX(12%) scale(1.1);opacity:.5}}
+.plant{
+  position:absolute;bottom:2%;font-size:clamp(65px,12vw,145px);
+  filter:drop-shadow(0 12px 20px #0008);
+  animation:sway 5s ease-in-out infinite alternate;
+  transform-origin:bottom;
+}
+.plant.left{left:-2%}
+.plant.right{right:-2%;animation-delay:-2s}
+@keyframes sway{to{transform:rotate(5deg) translateY(-8px)}}
+.fountain{
+  position:absolute;left:50%;bottom:4%;transform:translateX(-50%);
+  width:170px;height:55px;border-radius:50%;
+  background:radial-gradient(ellipse,#c5e9db9c,#7bb9a74d 45%,#d6c58a44 70%,transparent 72%);
+  box-shadow:0 0 30px #8dd9bd55;
+}
+.fountain:before{
+  content:"";position:absolute;left:50%;bottom:20px;
+  width:6px;height:85px;border-radius:50%;
+  background:linear-gradient(transparent,#c2f4df,#a3d9d0,transparent);
+  filter:blur(3px);animation:water 2s ease-in-out infinite;
+}
+@keyframes water{50%{height:110px;opacity:.5}}
+.flower-orb{
+  position:absolute;left:50%;top:52%;
+  width:125px;height:125px;transform-style:preserve-3d;
+  animation:rotate 18s linear infinite;
+}
+.petal{
+  position:absolute;left:50%;top:50%;
+  width:45px;height:75px;
+  background:linear-gradient(135deg,#f9d8aa,#e9a9a1 65%,#a5cba6);
+  border-radius:70% 15% 70% 15%;
+  transform-origin:0 0;
+  box-shadow:0 0 18px #f4c7a044;
+}
+@keyframes rotate{to{transform:rotateY(360deg) rotateX(15deg)}}
+.butterfly{
+  position:absolute;font-size:27px;
+  animation:fly 9s ease-in-out infinite;
+  filter:drop-shadow(0 0 12px #f7dba8);
+}
+.b1{left:15%;top:30%}
+.b2{right:17%;top:43%;animation-delay:-3s}
+.b3{left:75%;top:17%;animation-delay:-5s}
+@keyframes fly{
+  0%,100%{transform:translate(0,0) rotate(-12deg)}
+  25%{transform:translate(35px,-45px) rotate(15deg)}
+  55%{transform:translate(-15px,25px) rotate(-8deg)}
+  80%{transform:translate(22px,-15px) rotate(12deg)}
+}
+.petal-fall{
+  position:absolute;top:-30px;left:var(--x);
+  font-size:var(--size);opacity:.7;
+  animation:fall var(--speed) linear infinite;
+  animation-delay:var(--delay);pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translate3d(100px,110vh,0) rotate(500deg);opacity:.1}
+}
+header{
+  position:absolute;top:0;left:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px clamp(18px,5vw,65px);
+  z-index:5;
+}
+.brand{font-size:11px;letter-spacing:4px;color:#e6d6ad}
+.counter{font-size:11px;letter-spacing:2px;color:#d5e2c8}
+main{
+  position:absolute;inset:70px 0 78px;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  z-index:3;
+}
+.screen{
+  display:none;width:min(690px,100%);
+  max-height:100%;overflow-y:auto;
+  text-align:center;padding:clamp(20px,4vw,42px);
+  animation:appear .8s cubic-bezier(.2,.8,.2,1);
+  scrollbar-width:thin;scrollbar-color:#b5d7ae55 transparent;
+}
+.screen.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.eyebrow{
+  color:var(--gold);letter-spacing:5px;
+  text-transform:uppercase;font-size:10px;margin-bottom:20px;
+}
+h1,h2{
+  font-family:'Playfair Display',serif;font-weight:500;
+  line-height:1.12;margin:0;
+}
+h1{font-size:clamp(42px,8vw,82px)}
+h2{font-size:clamp(31px,5vw,49px)}
+.gold{color:var(--gold)}
+.subtitle{
+  max-width:470px;margin:22px auto 0;
+  color:#d2dfd0;line-height:1.85;font-size:14px;
+}
+button.action{
+  margin-top:30px;padding:14px 28px;border-radius:40px;
+  border:1px solid #e8c889a0;
+  color:#172d26;background:linear-gradient(135deg,#f5dfae,#c8d9ad);
+  cursor:pointer;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 10px 35px #d8d29b30;
+  transition:.3s;
+}
+button.action:hover{transform:translateY(-4px);box-shadow:0 15px 40px #d8d29b55}
+.quote{
+  margin:26px auto 0;padding:24px;
+  max-width:530px;border:1px solid #c9d8ad44;
+  border-radius:18px;background:linear-gradient(135deg,#ffffff0c,#ffffff03);
+  box-shadow:inset 0 0 25px #ffffff05,0 15px 45px #0002;
+  backdrop-filter:blur(8px);
+}
+.quote p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(23px,4vw,31px);line-height:1.4;
+  margin:0;color:#fff0d3;
+}
+.quote small{display:block;margin-top:15px;color:#c5d3b4;letter-spacing:2px;font-size:9px}
+.timeline{
+  display:flex;justify-content:center;align-items:center;
+  gap:15px;margin:28px auto;flex-wrap:wrap;
+}
+.year{
+  border:1px solid #e5ce9566;border-radius:50%;
+  width:78px;height:78px;display:grid;place-items:center;
+  font-family:'Playfair Display',serif;font-size:17px;
+  color:var(--gold);background:#ffffff08;
+  box-shadow:0 0 25px #c6d5a51a;
+}
+.yearline{width:30px;height:1px;background:#d7c48d88}
+.stats{
+  display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin-top:25px;
+}
+.stat{color:#d8e1d1;font-size:12px;letter-spacing:1px}
+.stat b{display:block;color:var(--gold);font-family:'Playfair Display';font-size:23px;margin-bottom:5px}
+.countdown{
+  display:flex;justify-content:center;gap:10px;
+  margin:30px auto;flex-wrap:wrap;
+}
+.timebox{
+  width:86px;padding:15px 5px;border:1px solid #e6d19a66;
+  border-radius:13px;background:#ffffff09;
+}
+.timebox strong{display:block;font-family:'Playfair Display';font-size:29px;color:#f5d99c}
+.timebox span{font-size:9px;letter-spacing:2px;color:#c9d7c1}
+.gift{
+  position:relative;width:130px;height:115px;margin:40px auto 10px;
+  cursor:pointer;transform-style:preserve-3d;
+  animation:giftfloat 3s ease-in-out infinite;
+}
+@keyframes giftfloat{50%{transform:translateY(-12px) rotateY(8deg)}}
+.giftbox{
+  position:absolute;bottom:0;width:130px;height:80px;
+  background:linear-gradient(135deg,#e6c98d,#b98c58);
+  border-radius:8px;box-shadow:0 15px 30px #0005;
+}
+.giftbox:before{content:"";position:absolute;left:54px;top:0;width:22px;height:100%;background:#f8e9c5}
+.giftlid{
+  position:absolute;top:22px;left:-8px;width:146px;height:25px;
+  background:linear-gradient(135deg,#f0d9a3,#c69b63);
+  border-radius:7px;z-index:2;
+}
+.giftlid:after{
+  content:"";position:absolute;left:55px;top:-25px;width:34px;height:28px;
+  border:8px solid #e5c98d;border-radius:50% 50% 0 50%;
+  transform:rotate(30deg);
+}
+.gift.open .giftlid{animation:lid .8s forwards}
+@keyframes lid{to{transform:translateY(-75px) rotate(-15deg)}}
+.hidden-message{display:none;color:#fff0d3;font-family:'Cormorant Garamond';font-size:25px;line-height:1.5;margin:20px auto;max-width:460px}
+.hidden-message.show{display:block;animation:appear .7s}
+footer{
+  position:absolute;bottom:0;left:0;width:100%;
+  z-index:5;display:flex;align-items:center;justify-content:center;
+  gap:12px;padding:14px 10px 20px;
+}
+footer button{
+  border:1px solid #d8d7b24d;background:#ffffff0b;
+  color:#f4e6c9;border-radius:30px;padding:10px 18px;
+  cursor:pointer;font-size:12px;transition:.25s;
+}
+footer button:hover{background:#e8c889;color:#172d26}
+footer button:disabled{opacity:.25;cursor:not-allowed}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:8}
+@media(max-width:600px){
+  header{padding:15px 17px}
+  .brand{font-size:9px;letter-spacing:2px}
+  main{inset:55px 0 72px;padding:8px}
+  .screen{padding:20px 12px}
+  .subtitle{font-size:13px;line-height:1.7}
+  .year{width:62px;height:62px;font-size:14px}
+  .yearline{width:12px}
+  .plant{font-size:65px}
+  .fountain{transform:translateX(-50%) scale(.8)}
+  footer{gap:7px}
+  footer button{padding:10px 13px;font-size:11px}
+}
+@media(max-height:650px){
+  .screen{padding-top:8px;padding-bottom:8px}
+  .eyebrow{margin-bottom:10px}
+  .subtitle{margin-top:12px}
+  button.action{margin-top:18px}
+  .quote{margin-top:15px;padding:17px}
+  .timeline{margin:15px auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="world">
+  <div class="sunlight"></div>
+  <div class="dome"></div>
+  <div class="arch"></div>
+  <div class="glasshouse"></div>
+  <div class="floor"></div>
+  <div class="plant left">🌿</div>
+  <div class="plant right">🪴</div>
+  <div class="fountain"></div>
+  <div class="flower-orb" id="flowerOrb"></div>
+  <div class="butterfly b1">🦋</div>
+  <div class="butterfly b2">🦋</div>
+  <div class="butterfly b3">🦋</div>
+  <div id="petals"></div>
+</div>
+
+<header>
+  <div class="brand">THE BOTANICAL GLASSHOUSE</div>
+  <div class="counter" id="counter">A LITTLE SURPRISE</div>
+</header>
+
+<main>
+  <section class="screen active" id="s0">
+    <div class="eyebrow">A garden of little celebrations</div>
+    <h1>For <span class="gold">Chinni</span></h1>
+    <p class="subtitle">Some days deserve a little extra sparkle. Today, this glasshouse has opened its doors just to bring a fresh smile to your day.</p>
+    <button class="action" onclick="go(1)">Enter the glasshouse ✦</button>
+  </section>
+
+  <section class="screen" id="s1">
+    <div class="eyebrow">A little chapter from our story</div>
+    <h2>Growing through the years</h2>
+    <p class="subtitle">Our friendship has grown through different seasons, and every year has added its own little colour.</p>
+    <div class="timeline">
+      <div class="year">2017</div><div class="yearline"></div>
+      <div class="year">2020</div><div class="yearline"></div>
+      <div class="year">2023</div><div class="yearline"></div>
+      <div class="year">2026</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2017</b>Where it began</div>
+      <div class="stat"><b>2026</b>Still growing</div>
+    </div>
+    <p class="subtitle">Different seasons, different days, and a friendship that keeps finding new reasons to smile.</p>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="eyebrow">A note among the flowers</div>
+    <h2>Something worth keeping</h2>
+    <div class="quote">
+      <p>“Chinni, I hope you always feel comfortable being your real self around me. No pretending, no pressure—just honest friendship.”</p>
+      <small>A LITTLE THOUGHT FROM NANI</small>
+    </div>
+    <div class="quote">
+      <p>“May we keep collecting those unexpected laughs that begin with nothing and somehow become the best part of the day.”</p>
+      <small>FOR THE MANY MOMENTS AHEAD</small>
+    </div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="eyebrow">A wish for your next season</div>
+    <h2>May life <span class="gold">bloom</span> beautifully</h2>
+    <p class="subtitle">May you discover new things you enjoy, meet opportunities that excite you, and feel proud of every little step you take.</p>
+    <div style="font-size:clamp(45px,10vw,75px);margin:25px 0;filter:drop-shadow(0 0 18px #e9d19b66)">🌷 🌼 🌸</div>
+    <p class="subtitle">And a small reminder from your best friend: please eat on time, take proper rest, and look after yourself too.</p>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="eyebrow">A little birthday countdown</div>
+    <h2>The celebration is getting closer</h2>
+    <p class="subtitle">The glasshouse is saving its brightest lights for your special day.</p>
+    <div class="countdown">
+      <div class="timebox"><strong id="days">--</strong><span>DAYS</span></div>
+      <div class="timebox"><strong id="hours">--</strong><span>HOURS</span></div>
+      <div class="timebox"><strong id="minutes">--</strong><span>MINUTES</span></div>
+      <div class="timebox"><strong id="seconds">--</strong><span>SECONDS</span></div>
+    </div>
+    <p class="subtitle">26 December — a date getting closer, one little moment at a time.</p>
+  </section>
+
+  <section class="screen" id="s5">
+    <div class="eyebrow">A tiny surprise from the garden</div>
+    <h2>There's a little gift here</h2>
+    <p class="subtitle">A small box, wrapped with a little sunshine. Tap it and see what's inside.</p>
+    <div class="gift" id="gift" onclick="openGift()">
+      <div class="giftlid"></div><div class="giftbox"></div>
+    </div>
+    <div class="hidden-message" id="giftMessage">
+      “Keep making room for happiness, Chinni. There are still so many beautiful little moments waiting for you.”
+      <div style="font-size:35px;margin-top:12px">🌻</div>
+    </div>
+  </section>
+
+  <section class="screen" id="s6">
+    <div class="eyebrow">Until the next little surprise</div>
+    <h2>Keep shining, <span class="gold">Chinni</span></h2>
+    <p class="subtitle">May today's little surprise leave you with a smile that stays a little longer. More birthday sparkle is waiting ahead!</p>
+    <div style="font-size:clamp(48px,10vw,80px);margin:25px 0">🦋 🌺 ✨</div>
+    <p style="color:var(--gold);font-family:'Cormorant Garamond';font-size:25px">A little surprise from Nani ♡</p>
+  </section>
+</main>
+
+<footer>
+  <button id="prev" onclick="move(-1)" disabled>← Back</button>
+  <button id="next" onclick="move(1)">Next ✦</button>
+</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+let current=0;
+function go(n){
+  if(n<0||n>=screens.length)return;
+  screens[current].classList.remove('active');
+  current=n;
+  screens[current].classList.add('active');
+  document.getElementById('counter').textContent=
+    ['A LITTLE SURPRISE','OUR FRIENDSHIP','A FRIENDSHIP NOTE','A WISH FOR YOU','COUNTING DOWN','A LITTLE GIFT','UNTIL NEXT TIME'][current];
+  document.getElementById('prev').disabled=current===0;
+  document.getElementById('next').textContent=current===screens.length-1?'Start again ↻':'Next ✦';
+  if(current===0)document.getElementById('next').style.display='none';
+  else document.getElementById('next').style.display='';
+  if(current===0)document.getElementById('prev').style.display='none';
+  else document.getElementById('prev').style.display='';
+  if(current===6)celebrate(55);
+}
+function move(direction){
+  if(current===screens.length-1&&direction===1){go(0);return}
+  go(current+direction);
+}
+document.getElementById('next').style.display='none';
+document.getElementById('prev').style.display='none';
+
+const orb=document.getElementById('flowerOrb');
+for(let i=0;i<10;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.transform=`rotate(${i*36}deg) translateY(-45px)`;
+  orb.appendChild(p);
+}
+const petalBox=document.getElementById('petals');
+for(let i=0;i<22;i++){
+  const p=document.createElement('div');
+  p.className='petal-fall';
+  p.textContent=['🌸','🌼','🍃','✨'][i%4];
+  p.style.setProperty('--x',Math.random()*100+'%');
+  p.style.setProperty('--size',(12+Math.random()*13)+'px');
+  p.style.setProperty('--speed',(9+Math.random()*12)+'s');
+  p.style.setProperty('--delay',(-Math.random()*18)+'s');
+  petalBox.appendChild(p);
+}
+
+function openGift(){
+  const gift=document.getElementById('gift');
+  if(gift.classList.contains('open'))return;
+  gift.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('giftMessage').classList.add('show');
+    celebrate(35);
+  },500);
+}
+
+const target=new Date('2026-12-26T00:00:00+05:30').getTime();
+function updateCountdown(){
+  let diff=Math.max(0,target-Date.now());
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
+  document.getElementById('days').textContent=d;
+  document.getElementById('hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+  document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+let particles=[],raf;
+function resizeCanvas(){
+  canvas.width=innerWidth*devicePixelRatio;
+  canvas.height=innerHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resizeCanvas();
+addEventListener('resize',resizeCanvas);
+function celebrate(amount=45){
+  for(let i=0;i<amount;i++){
+    particles.push({
+      x:innerWidth/2+(Math.random()-.5)*180,
+      y:innerHeight*.45,
+      vx:(Math.random()-.5)*8,
+      vy:-Math.random()*8-2,
+      size:3+Math.random()*5,
+      life:80+Math.random()*40,
+      hue:35+Math.random()*110
+    });
+  }
+  if(!raf)animate();
+}
+function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--;
+    ctx.fillStyle=`hsla(${p.hue},65%,75%,${Math.min(1,p.life/35)})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  }
+  if(particles.length)raf=requestAnimationFrame(animate);
+  else{cancelAnimationFrame(raf);raf=null;ctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+</script>
+</body>
+</html>
